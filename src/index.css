@@ -1,6 +1,6 @@
 body {
   font-family: Arial, Helvetica, sans-serif;
-  max-width: 500px;
+  max-width: 900px;
   margin: 40px auto;
   padding: 0 16px;
 }
@@ -9,8 +9,27 @@ h1 {
   color: #0969da;
 }
 
-h2 {
-  margin-top: 32px;
+/* Estados e municípios lado a lado (em tela pequena, um embaixo do outro) */
+.colunas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.colunas section {
+  flex: 1 1 300px;
+}
+
+/* A coluna de municípios acompanha a rolagem da página */
+.municipios {
+  position: sticky;
+  top: 16px;
+}
+
+.municipios ul {
+  max-height: 65vh;
+  overflow-y: auto;
 }
 
 input {
@@ -25,11 +44,11 @@ li {
 }
 
 /* Só a lista de estados é clicável */
-ul:first-of-type li {
+.estados li {
   cursor: pointer;
 }
 
-ul:first-of-type li:hover {
+.estados li:hover {
   text-decoration: underline;
 }
 

@@ -57,33 +57,39 @@ export default function EstadosIBGE() {
   return (
     <>
       <h1>Estados Brasileiros</h1>
-      <p>Lista carregada da API de Localidades do IBGE. Clique em um estado para ver os municípios.</p>
+      <p>Lista carregada da API de Localidades do IBGE. Clique em um estado para ver os municípios ao lado.</p>
 
-      <input
-        type="text"
-        placeholder="Buscar estado..."
-        value={busca}
-        onChange={(e) => setBusca(e.target.value)}
-      />
+      <div className="colunas">
+        {/* Coluna da esquerda: estados */}
+        <section className="estados">
+          <h2>Estados</h2>
 
-      <ul>
-        {estadosFiltrados.map((estado) => (
-          <li
-            key={estado.id}
-            className={estadoSelecionado?.id === estado.id ? "selecionado" : ""}
-            onClick={() => setEstadoSelecionado(estado)}
-          >
-            {estado.nome} ({estado.sigla})
-          </li>
-        ))}
-      </ul>
+          <input
+            type="text"
+            placeholder="Buscar estado..."
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+          />
 
-      {estados.length > 0 && estadosFiltrados.length === 0 && <p>Nenhum estado encontrado.</p>}
+          <ul>
+            {estadosFiltrados.map((estado) => (
+              <li
+                key={estado.id}
+                className={estadoSelecionado?.id === estado.id ? "selecionado" : ""}
+                onClick={() => setEstadoSelecionado(estado)}
+              >
+                {estado.nome} ({estado.sigla})
+              </li>
+            ))}
+          </ul>
 
-      {estadoSelecionado && (
-        <div>
+          {estados.length > 0 && estadosFiltrados.length === 0 && <p>Nenhum estado encontrado.</p>}
+        </section>
+
+        {/* Coluna da direita: municípios do estado clicado (sempre visível) */}
+        <section className="municipios">
           <h2>
-            Municípios de {estadoSelecionado.nome}
+            {estadoSelecionado ? `Municípios de ${estadoSelecionado.nome}` : "Municípios"}
             {municipios.length > 0 && ` (${municipios.length})`}
           </h2>
 
@@ -92,9 +98,11 @@ export default function EstadosIBGE() {
             placeholder="Buscar município..."
             value={buscaMunicipio}
             onChange={(e) => setBuscaMunicipio(e.target.value)}
+            disabled={!estadoSelecionado}
           />
 
-          {municipios.length === 0 && <p>Carregando...</p>}
+          {!estadoSelecionado && <p>Clique em um estado para ver os municípios.</p>}
+          {estadoSelecionado && municipios.length === 0 && <p>Carregando...</p>}
 
           <ul>
             {municipiosFiltrados.map((municipio) => (
@@ -103,8 +111,8 @@ export default function EstadosIBGE() {
           </ul>
 
           {municipios.length > 0 && municipiosFiltrados.length === 0 && <p>Nenhum município encontrado.</p>}
-        </div>
-      )}
+        </section>
+      </div>
     </>
   );
 }
