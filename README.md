@@ -1,6 +1,6 @@
 # Estados Brasileiros - React
 
-Lista os estados brasileiros usando a API de Localidades do IBGE, agora em React. Projeto da disciplina **Desenvolvimento de Aplicações Web Front-End** (IFMG).
+Lista e busca os estados brasileiros usando a API de Localidades do IBGE, agora em React. Projeto da disciplina **Desenvolvimento de Aplicações Web Front-End** (IFMG).
 
 ## Tecnologias
 
@@ -13,7 +13,9 @@ Lista os estados brasileiros usando a API de Localidades do IBGE, agora em React
 
 - `useState([])` guarda a lista de estados (começa vazia)
 - `useEffect(..., [])` faz o `fetch` só uma vez, quando o componente é montado, e salva o resultado com `setEstados`
-- No JSX, `estados.map()` cria um `<li>` para cada estado, usando o `id` como `key`
+- `useState("")` guarda o texto da busca (input controlado com `value` e `onChange`)
+- `estados.filter()` mantém só os estados cujo nome ou sigla contém o texto digitado, sem diferenciar acentos
+- No JSX, `.map()` cria um `<li>` para cada estado filtrado, usando o `id` como `key`
 
 ## Como executar
 
